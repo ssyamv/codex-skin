@@ -647,6 +647,7 @@ html[data-codex-skin="makima"] [data-app-shell-main-content-layout] {
   background: transparent !important;
 }
 
+html[data-codex-skin="makima"] [data-app-shell-main-surface="default"],
 html[data-codex-skin="makima"] .main-surface,
 html[data-codex-skin="makima"] .browser-main-surface {
   background:
@@ -1441,6 +1442,7 @@ html[data-codex-skin="makima"] ::-webkit-scrollbar-thumb:active {
   }
 
   html[data-codex-skin="makima"] .app-shell-left-panel,
+  html[data-codex-skin="makima"] [data-app-shell-main-surface="default"],
   html[data-codex-skin="makima"] .main-surface,
   html[data-codex-skin="makima"] [data-app-action-sidebar-thread-active="true"],
   html[data-codex-skin="makima"] [data-codex-composer-root] .composer-surface-chrome,
