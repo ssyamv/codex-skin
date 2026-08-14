@@ -270,6 +270,7 @@ test("玛奇玛静态主题保留字体并覆盖完整 Codex 表面", async () =
     "[data-app-shell-tab-controller]:has([role=\"tab\"][aria-selected=\"true\"])",
     "[data-app-shell-tab-close-button]",
     "[data-home-ambient-suggestions]",
+    '[data-app-shell-main-surface="default"]',
     ".main-surface",
     ".composer-surface-chrome",
     "[data-response-annotation-conversation]",
@@ -285,6 +286,11 @@ test("玛奇玛静态主题保留字体并覆盖完整 Codex 表面", async () =
   ]) {
     assert.match(css, new RegExp(selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
+
+  assert.match(
+    css,
+    /\[data-app-shell-main-surface="default"\][^{]*,[^{]*\.main-surface[^{]*,[^{]*\.browser-main-surface\s*\{[^}]*rgb\(247 245 239 \/ 8%\)[^}]*rgb\(247 245 239 \/ 38%\)/s,
+  );
 
   for (const [token, value] of [
     ["--color-token-conversation-header", "var(--cs-makima-iris-300)"],
