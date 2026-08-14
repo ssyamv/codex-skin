@@ -227,6 +227,16 @@ test("CSS safety guard rejects layout, hiding, and input-blocking rules", () => 
     'html[data-codex-skin="makima"] [data-turn-key] '
       + '[data-local-conversation-user-anchor] { padding-top: 12px; }',
   ));
+  assert.doesNotThrow(() => assertThemeSafety(
+    'html[data-codex-skin="makima"] [data-response-annotation-conversation] '
+      + '[data-markdown-table="true"] {'
+      + ' margin-block: 18px; padding-block: 14px; overflow: hidden; }',
+  ));
+  assert.doesNotThrow(() => assertThemeSafety(
+    'html[data-codex-skin="makima"] [data-response-annotation-conversation] '
+      + '[data-markdown-table="true"] [data-markdown-copy="exclude"] button {'
+      + ' margin: 8px 8px 0; }',
+  ));
   const rejected = [
     ['html[data-codex-skin="makima"] { font-family: serif; }', /font declarations/],
     ['html[data-codex-skin="makima"] button { display: none; }', /display/],
@@ -254,6 +264,9 @@ test("CSS safety guard rejects layout, hiding, and input-blocking rules", () => 
     ['html[data-codex-skin="makima"] [data-app-shell-tab-close-button], html[data-codex-skin="makima"] [data-app-shell-tab-strip-controller] > [role="tablist"] > button, html[data-codex-skin="makima"] [data-app-shell-tab-strip-controller="right"] > div > button { opacity: 0.5; }', /opacity/],
     ['html[data-codex-skin="makima"] [data-response-annotation-conversation] [data-wide-markdown-block][data-wide-markdown-block-kind="image"] { --wide-block-width: 120%; }', /custom property/],
     ['html[data-codex-skin="makima"] [data-response-annotation-conversation] [data-wide-markdown-block][data-wide-markdown-block-kind="mermaid"] { --wide-block-width: 120%; }', /custom property/],
+    ['html[data-codex-skin="makima"] [data-response-annotation-conversation] [data-markdown-table="true"] { padding-block: 10px; }', /padding-block/],
+    ['html[data-codex-skin="makima"] [data-markdown-table="true"] { overflow: hidden; }', /overflow/],
+    ['html[data-codex-skin="makima"] [data-response-annotation-conversation] [data-markdown-table="true"] [data-markdown-copy="exclude"] button { margin: 4px; }', /margin/],
     ['html[data-codex-skin="makima"] main { --wide-block-width: 100%; }', /custom property/],
     ['html[data-codex-skin="makima"] main { animation: pulse 1s infinite; }', /animation/],
     ['html[data-codex-skin="makima"] main { transition: all 1s; }', /transition cannot animate all/],
