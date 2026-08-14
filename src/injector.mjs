@@ -142,6 +142,8 @@ export function validateSkinCss(css, { theme = DEFAULT_THEME } = {}) {
   const finalAssistantFallbackSelector = `${rootSelector} [data-local-conversation-final-assistant]:not(:has([data-response-annotation-conversation]))`;
   const responseImageWideBlockSelector = `${responseAnnotationSelector} [data-wide-markdown-block][data-wide-markdown-block-kind="image"]`;
   const responseMermaidWideBlockSelector = `${responseAnnotationSelector} [data-wide-markdown-block][data-wide-markdown-block-kind="mermaid"]`;
+  const responseTableContainerSelector = `${responseAnnotationSelector} [data-markdown-table="true"]`;
+  const responseTableActionButtonSelector = `${responseTableContainerSelector} [data-markdown-copy="exclude"] button`;
   const summaryItemSelector = `${rootSelector} [data-pip-obstacle="thread-summary-panel"] [data-slot="thread-summary-panel-item-button"]`;
   const intelligenceTriggerSelector = `${rootSelector} [data-codex-intelligence-trigger]`;
   const homeSuggestionSelector = [
@@ -414,6 +416,18 @@ export function validateSkinCss(css, { theme = DEFAULT_THEME } = {}) {
     ])],
     ["cursor", new Map([
       [interactiveCursorSelector, "pointer"],
+    ])],
+    ["margin-block", new Map([
+      [responseTableContainerSelector, "18px"],
+    ])],
+    ["margin", new Map([
+      [responseTableActionButtonSelector, "8px 8px 0"],
+    ])],
+    ["overflow", new Map([
+      [responseTableContainerSelector, "hidden"],
+    ])],
+    ["padding-block", new Map([
+      [responseTableContainerSelector, "14px"],
     ])],
     ["padding-left", new Map([
       [activityHeaderSelector, "10px"],

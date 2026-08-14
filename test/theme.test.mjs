@@ -249,6 +249,14 @@ test("玛奇玛静态主题保留字体并覆盖完整 Codex 表面", async () =
       /html\[data-codex-skin="makima"\]\s+div:has\(> nav \[data-thread-user-message-navigation-rail-list\]\)::before\s*\{[^}]*\}/gs,
       "",
     )
+    .replace(
+      /html\[data-codex-skin="makima"\]\s+\[data-response-annotation-conversation\]\s+\[data-markdown-table="true"\]\s*\{[^}]*\}/gs,
+      "",
+    )
+    .replace(
+      /html\[data-codex-skin="makima"\]\s+\[data-response-annotation-conversation\]\s+\[data-markdown-table="true"\]\s+\[data-markdown-copy="exclude"\]\s+button\s*\{[^}]*\}/gs,
+      "",
+    )
     .replace(/\s*padding-(?:left|right):\s*14px\s*!important;/g, "")
     .replace(/\s*margin-bottom:\s*8px\s*!important;/g, "");
   assert.doesNotMatch(
@@ -525,7 +533,15 @@ test("玛奇玛静态主题保留字体并覆盖完整 Codex 表面", async () =
   );
   assert.match(
     css,
-    /\[data-response-annotation-conversation\]\s+\[data-wide-markdown-block\]:has\(table\)\s*\{[^}]*background:\s*#f7f5ef[^}]*border-color:\s*rgb\(122 91 50 \/ 16%\)/s,
+    /\[data-response-annotation-conversation\]\s+\[data-markdown-table="true"\]\s*\{[^}]*margin-block:\s*18px[^}]*padding-block:\s*14px[^}]*overflow:\s*hidden[^}]*background:\s*rgb\(247 245 239 \/ 98%\)[^}]*border-color:\s*rgb\(122 91 50 \/ 24%\)[^}]*border-radius:\s*16px[^}]*box-shadow:/s,
+  );
+  assert.match(
+    css,
+    /\[data-markdown-table="true"\]\s+\[data-markdown-copy="exclude"\]\s+button\s*\{[^}]*margin:\s*8px 8px 0/s,
+  );
+  assert.doesNotMatch(
+    css,
+    /\[data-wide-markdown-block\]:has\(table\)/,
   );
   assert.match(
     css,
